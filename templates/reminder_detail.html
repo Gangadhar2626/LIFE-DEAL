@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ reminder.title }}{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('lifedesk.reminders') }}">Reminders</a> <span class="crumb-separator">/</span> Details{% endblock %}
+{% block content %}
+<section class="page-heading heading-row">
+  <div><p class="eyebrow">REMINDER DETAILS</p><h1>{{ reminder.title }}</h1><p class="heading-copy">{{ reminder.category }}</p></div>
+  <div class="heading-actions">
+    {% if not reminder.completed %}<a class="button button-outline" href="{{ url_for('lifedesk.edit_reminder', reminder_id=reminder.id) }}"><i class="bi bi-pencil"></i> Edit</a>{% endif %}
+    <form method="post" action="{{ url_for('lifedesk.toggle_reminder', reminder_id=reminder.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button {{ 'button-soft' if reminder.completed else 'button-primary' }}" type="submit"><i class="bi {{ 'bi-arrow-counterclockwise' if reminder.completed else 'bi-check2' }}"></i> {{ 'Reopen' if reminder.completed else 'Mark complete' }}</button></form>
+  </div>
+</section>
+<section class="detail-layout">
+  <article class="panel detail-main">
+    <div class="detail-status-line"><span class="priority-pill priority-{{ reminder.priority|lower|replace(' ', '-') }}">{{ reminder.priority }}</span><span class="status-label {{ 'status-done' if reminder.completed else 'status-active' }}"><span></span>{{ 'Completed' if reminder.completed else 'Active' }}</span></div>
+    <div class="detail-due"><span class="detail-calendar"><i class="bi bi-calendar-event"></i></span><div><small>DUE DATE</small><strong>{{ reminder.due_date }}</strong>{% if not reminder.completed %}<span>{{ 'Due today' if reminder.days_remaining == 0 else ('Overdue by ' ~ (0 - reminder.days_remaining) ~ ' days' if reminder.days_remaining < 0 else ('Due tomorrow' if reminder.days_remaining == 1 else reminder.days_remaining ~ ' days remaining')) }}</span>{% endif %}</div></div>
+    <div class="detail-description"><h2>Description</h2>{% if reminder.description %}<p class="preserve-lines">{{ reminder.description }}</p>{% else %}<p class="muted-copy">No description added.</p>{% endif %}</div>
+  </article>
+  <aside class="panel detail-meta">
+    <h2>More information</h2><div class="meta-row"><span>Category</span><strong>{{ reminder.category }}</strong></div><div class="meta-row"><span>Created</span><strong>{{ reminder.created_at[:10] }}</strong></div><div class="meta-row"><span>Reminder ID</span><strong>#{{ reminder.id }}</strong></div>
+    <div class="delete-area"><p>Need to remove this reminder?</p><form method="post" action="{{ url_for('lifedesk.delete_reminder', reminder_id=reminder.id) }}" data-confirm="Delete this reminder permanently? This cannot be undone."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-danger button-small" type="submit"><i class="bi bi-trash3"></i> Delete reminder</button></form></div>
+  </aside>
+</section>
+{% endblock %}

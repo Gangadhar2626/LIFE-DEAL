@@ -1,0 +1,11 @@
+<form class="form-panel" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="form-intro"><span class="form-icon"><i class="bi bi-calendar2-plus"></i></span><div><h2>{{ 'Reminder details' if editing else 'What do you need to remember?' }}</h2><p>Give it a clear name and choose when it needs your attention.</p></div></div>
+  <div class="form-grid">
+    <label class="form-field form-full"><span>Title <b>*</b></span><input type="text" name="title" value="{{ values.get('title', '') }}" maxlength="120" placeholder="e.g. Renew passport" required autofocus><small>Keep it short and easy to recognize.</small></label>
+    <label class="form-field"><span>Category <b>*</b></span><select name="category" required><option value="">Choose a category</option>{% for category in categories %}<option value="{{ category }}" {{ 'selected' if values.get('category') == category }}>{{ category }}</option>{% endfor %}</select></label>
+    <label class="form-field"><span>Due date <b>*</b></span><input type="date" name="due_date" value="{{ values.get('due_date', '') }}" required><small>Priority is calculated automatically from this date.</small></label>
+    <label class="form-field form-full"><span>Description <small>(optional)</small></span><textarea name="description" rows="5" maxlength="2000" placeholder="Add details, links, or anything you don't want to forget…">{{ values.get('description', '') }}</textarea><small>Up to 2,000 characters.</small></label>
+  </div>
+  <div class="form-footer"><span class="required-note"><b>*</b> Required fields</span><div><a class="button button-quiet" href="{{ url_for('lifedesk.reminders') }}">Cancel</a><button class="button button-primary" type="submit"><i class="bi bi-check2"></i> {{ 'Save changes' if editing else 'Create reminder' }}</button></div></div>
+</form>

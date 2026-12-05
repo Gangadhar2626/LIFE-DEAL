@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Edit reminder{% endblock %}
+{% block breadcrumb %}Workspace <span class="crumb-separator">/</span> Edit reminder{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">KEEP THE DETAILS CURRENT</p><h1>Edit reminder</h1><p class="heading-copy">Update the details for <strong>{{ reminder.title }}</strong>.</p></section>
+{% set editing = true %}
+{% include "reminder_form.html" %}
+{% endblock %}

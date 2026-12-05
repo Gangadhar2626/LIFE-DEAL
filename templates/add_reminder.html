@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Add reminder{% endblock %}
+{% block breadcrumb %}Workspace <span class="crumb-separator">/</span> New reminder{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">CAPTURE IT BEFORE IT SLIPS</p><h1>Create a reminder</h1><p class="heading-copy">A small note now can save you a lot of stress later.</p></section>
+{% include "reminder_form.html" %}
+{% endblock %}

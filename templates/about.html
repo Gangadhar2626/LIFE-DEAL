@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block breadcrumb %}LifeDesk <span class="crumb-separator">/</span> About{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">A LITTLE MORE PEACE OF MIND</p><h1>LifeDesk keeps life in view.</h1><p class="heading-copy">A simple, private place to keep track of the dates that matter—documents, bills, appointments, and everything in between.</p></section>
+<section class="about-grid"><article class="panel about-card"><span class="about-icon icon-violet"><i class="bi bi-shield-lock"></i></span><h2>Your data stays local</h2><p>LifeDesk stores reminders in a SQLite database on the computer where it runs. It does not create an online account or send your reminder data to a service.</p></article><article class="panel about-card"><span class="about-icon icon-blue"><i class="bi bi-lightning-charge"></i></span><h2>Priority without the guesswork</h2><p>Deadlines are labeled automatically based on their due date. Overdue items and deadlines approaching in the next few days are easy to spot.</p></article><article class="panel about-card"><span class="about-icon icon-green"><i class="bi bi-bell"></i></span><h2>Helpful, honest alerts</h2><p>Dashboard alerts are available in the app. Browser notifications appear only after permission is granted and while the LifeDesk page is open.</p></article></section>
+<section class="panel about-note"><h2>Built to be easy to run</h2><p>LifeDesk is a lightweight Flask application with SQLite storage. Set a private <code>SECRET_KEY</code> before deploying beyond your own computer, and back up your database file regularly.</p></section>
+{% endblock %}

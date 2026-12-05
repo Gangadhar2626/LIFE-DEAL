@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Categories{% endblock %}
+{% block breadcrumb %}Workspace <span class="crumb-separator">/</span> Categories{% endblock %}
+{% block content %}
+<section class="page-heading heading-row"><div><p class="eyebrow">A PLACE FOR EVERYTHING</p><h1>Your categories</h1><p class="heading-copy">Browse your reminders by the parts of life they belong to.</p></div><a class="button button-primary" href="{{ url_for('lifedesk.create_reminder') }}"><i class="bi bi-plus-lg"></i> Add a reminder</a></section>
+<section class="category-grid">
+{% for category in categories %}
+{% set stat = stats.get(category, {}) %}
+<a class="category-card" href="{{ url_for('lifedesk.reminders', category=category) }}"><span class="category-card-icon icon-violet"><i class="bi {{ {'Personal Documents':'bi-passport','Education':'bi-mortarboard','Bills and Payments':'bi-receipt','Subscriptions':'bi-arrow-repeat','Warranties':'bi-shield-check','Health Appointments':'bi-heart-pulse','Work and Career':'bi-briefcase','Other':'bi-three-dots'}[category] }}"></i></span><span class="category-card-name">{{ category }}</span><span class="category-card-count">{{ stat.get('active', 0) or 0 }} active · {{ stat.get('total', 0) or 0 }} total</span><i class="bi bi-arrow-up-right category-arrow"></i></a>
+{% endfor %}
+</section>
+{% endblock %}

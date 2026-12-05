@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Reminders{% endblock %}
+{% block breadcrumb %}Workspace <span class="crumb-separator">/</span> Reminders{% endblock %}
+{% block content %}
+<section class="page-heading heading-row">
+  <div><p class="eyebrow">YOUR PERSONAL TIMELINE</p><h1>All reminders</h1><p class="heading-copy">Find, filter, and stay on top of every important date.</p></div>
+  <a class="button button-primary" href="{{ url_for('lifedesk.create_reminder') }}"><i class="bi bi-plus-lg"></i> Add a reminder</a>
+</section>
+<form class="filter-panel" method="get" action="{{ url_for('lifedesk.reminders') }}">
+  <label class="search-field"><i class="bi bi-search"></i><input name="q" value="{{ filters.q }}" placeholder="Search by title…" aria-label="Search reminders"></label>
+  <label class="filter-field"><span>Category</span><select name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category }}" {{ 'selected' if filters.category == category }}>{{ category }}</option>{% endfor %}</select></label>
+  <label class="filter-field"><span>Priority</span><select name="priority"><option value="">All priorities</option>{% for value in ['Overdue', 'Critical', 'High', 'Medium', 'Low', 'Completed'] %}<option value="{{ value }}" {{ 'selected' if filters.priority == value }}>{{ value }}</option>{% endfor %}</select></label>
+  <label class="filter-field"><span>Status</span><select name="status"><option value="active" {{ 'selected' if filters.status == 'active' }}>Active</option><option value="completed" {{ 'selected' if filters.status == 'completed' }}>Completed</option><option value="all" {{ 'selected' if filters.status == 'all' }}>All</option></select></label>
+  <label class="filter-field"><span>Timeline</span><select name="time"><option value="">Any date</option><option value="overdue" {{ 'selected' if filters.time == 'overdue' }}>Overdue</option><option value="upcoming" {{ 'selected' if filters.time == 'upcoming' }}>Upcoming</option></select></label>
+  <label class="filter-field"><span>Sort by</span><select name="sort"><option value="due_date" {{ 'selected' if filters.sort == 'due_date' }}>Due date</option><option value="created_at" {{ 'selected' if filters.sort == 'created_at' }}>Recently created</option></select></label>
+  <div class="filter-actions"><button class="button button-primary button-small" type="submit">Apply filters</button><a class="button button-quiet button-small" href="{{ url_for('lifedesk.reminders') }}">Clear</a></div>
+</form>
+<section class="panel list-panel">
+  <div class="list-summary"><strong>{{ reminders|length }}</strong> {{ 'reminder' if reminders|length == 1 else 'reminders' }} found</div>
+  {% if reminders %}
+  <div class="table-wrap"><table class="reminder-table"><thead><tr><th>Reminder</th><th>Category</th><th>Due date</th><th>Priority</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead><tbody>
+  {% for reminder in reminders %}
+  <tr>
+    <td><a class="table-title" href="{{ url_for('lifedesk.reminder_detail', reminder_id=reminder.id) }}">{{ reminder.title }}</a>{% if reminder.description %}<small class="table-description">{{ reminder.description }}</small>{% endif %}</td>
+    <td><span class="category-label"><span class="category-dot"></span>{{ reminder.category }}</span></td>
+    <td class="date-cell">{{ reminder.due_date }}{% if not reminder.completed %}<small>{{ 'Today' if reminder.days_remaining == 0 else ('Overdue by ' ~ (0 - reminder.days_remaining) ~ 'd' if reminder.days_remaining < 0 else (reminder.days_remaining ~ ' days left')) }}</small>{% endif %}</td>
+    <td><span class="priority-pill priority-{{ reminder.priority|lower|replace(' ', '-') }}">{{ reminder.priority }}</span></td>
+    <td><span class="status-label {{ 'status-done' if reminder.completed else 'status-active' }}"><span></span>{{ 'Completed' if reminder.completed else 'Active' }}</span></td>
+    <td><a class="icon-action" href="{{ url_for('lifedesk.reminder_detail', reminder_id=reminder.id) }}" aria-label="View {{ reminder.title }}"><i class="bi bi-arrow-up-right"></i></a></td>
+  </tr>
+  {% endfor %}
+  </tbody></table></div>
+  {% else %}
+  <div class="empty-state"><span class="empty-icon"><i class="bi bi-search"></i></span><h3>No reminders match</h3><p>Try adjusting your filters, or add a new reminder to get started.</p><a class="button button-primary" href="{{ url_for('lifedesk.create_reminder') }}"><i class="bi bi-plus-lg"></i> Add a reminder</a></div>
+  {% endif %}
+</section>
+{% endblock %}

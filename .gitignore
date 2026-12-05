@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments and local configuration
+venv/
+.venv/
+env/
+.env
+
+# Local LifeDesk database and instance data
+instance/
+*.sqlite
+*.sqlite3
+*.db
+
+# Test/build/editor artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.log
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
